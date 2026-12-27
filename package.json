@@ -1,0 +1,28 @@
+{
+  "name": "gvp-survey",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "setup:backend": "node scripts/setup-backend.mjs",
+    "push:backend": "npx --yes @google/clasp@2.4.2 push --force",
+    "deploy:backend": "npx --yes @google/clasp@2.4.2 deploy --description \"GVP survey form\"",
+    "connect": "node scripts/connect.mjs"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}
