@@ -1,5 +1,4 @@
-import { API_URL, PREVIEW_MODE, STORAGE } from './config.js'
-import { localAuth, localBootstrap, localProgress, localSubmit, localEntriesAsObjects } from './localBackend.js'
+import { API_URL, STORAGE } from './config.js'
 import { load, save, remove, loadSession, saveSession, removeSession } from './storage.js'
 
 export class ApiError extends Error {
@@ -68,7 +67,6 @@ async function post(action, payload = {}, { timeout = 45000 } = {}) {
 
 /** The PIN is checked on the server; it is never stored in this app. */
 export async function verifyPin(pin) {
-  if (PREVIEW_MODE) { const d = await localAuth(pin); setToken(d.token); return d }
   const data = await post('auth', { pin, token: null })
   setToken(data.token)
   return data
@@ -76,22 +74,18 @@ export async function verifyPin(pin) {
 
 /** Locations + progress in one call, so the form opens ready to use. */
 export function fetchBootstrap() {
-  return PREVIEW_MODE ? localBootstrap() : post('bootstrap')
+  return post('bootstrap')
 }
 export function fetchProgress() {
-  return PREVIEW_MODE ? Promise.resolve({ ok: true, progress: localProgress() }) : post('progress')
+  return post('progress')
 }
 /** The rows of the sheet's Entries tab, newest first. */
 export function fetchEntries(limit = 200) {
-  if (PREVIEW_MODE) {
-    const entries = localEntriesAsObjects().slice(0, limit)
-    return Promise.resolve({ ok: true, entries, total: entries.length })
-  }
   return post('entries', { limit })
 }
 
 export function submitEntry(entry) {
-  return PREVIEW_MODE ? localSubmit(entry) : post('submit', { entry }, { timeout: 120000 })
+  return post('submit', { entry }, { timeout: 120000 })
 }
 
 /* ---------- Offline queue (retry never creates a duplicate row: the server

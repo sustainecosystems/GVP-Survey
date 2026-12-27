@@ -7,10 +7,9 @@ import EntriesTab from './components/EntriesTab.jsx'
 import ConfirmDialog from './components/ConfirmDialog.jsx'
 import { AlertIcon } from './components/Icons.jsx'
 import bundledLocations from './data/locations.json'
-import { STORAGE, PREVIEW_MODE } from './lib/config.js'
+import { STORAGE } from './lib/config.js'
 import { load, save } from './lib/storage.js'
 import { getToken, setToken, signOut, fetchBootstrap, fetchProgress, flushQueue, queuedEntries } from './lib/api.js'
-import { downloadCsv, localEntries } from './lib/localBackend.js'
 
 export default function App() {
   const [unlocked, setUnlocked] = useState(() => Boolean(getToken()))
@@ -112,18 +111,6 @@ export default function App() {
         onCancel={() => setConfirmLock(false)}
       />
 
-      {PREVIEW_MODE && (
-        <div className="shell">
-          <div className="banner warn" style={{ marginTop: 14 }}>
-            <AlertIcon size={18} style={{ flex: 'none', marginTop: 1 }} />
-            <span>
-              <b>Preview mode — the sheet is not connected yet</b>
-              Everything works, but entries stay on this phone instead of going to the sheet.
-              Download them any time from the Progress tab. Run <code>npm run setup:backend</code> to connect the sheet.
-            </span>
-          </div>
-        </div>
-      )}
 
       {notice && (
         <div className="shell">
@@ -142,9 +129,6 @@ export default function App() {
             progress={progress}
             loading={loading}
             onRefresh={() => refresh({ silent: false })}
-            preview={PREVIEW_MODE}
-            localCount={PREVIEW_MODE ? localEntries().length : 0}
-          onDownload={downloadCsv}
         />
       )}
     </>

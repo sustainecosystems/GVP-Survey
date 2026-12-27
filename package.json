@@ -7,9 +7,6 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --host",
-    "setup:backend": "node scripts/setup-backend.mjs",
-    "push:backend": "npx --yes @google/clasp@2.4.2 push --force",
-    "deploy:backend": "npx --yes @google/clasp@2.4.2 deploy --description \"GVP survey form\"",
     "connect": "node scripts/connect.mjs"
   },
   "dependencies": {

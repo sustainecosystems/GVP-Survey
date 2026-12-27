@@ -21,52 +21,11 @@ The team PIN lives in the Apps Script project on the account. The page
 sends what the surveyor types and the server decides — **the PIN is not in the
 page's code, is never displayed, and cannot be read from the browser.**
 
-## Two modes
+## 1. The sheet backend
 
-**Preview mode** (what you get straight after `npm install && npm run dev`)
-The whole form works — PIN, the 144 locations, photos, validation, the Progress
-tab — but entries stay on the phone and can be downloaded as a CSV from the
-Progress tab. A yellow banner says so. Use it to try the form and to show it to
-the team before anything is connected.
-
-**Connected mode** (after step 1 below)
-Every entry becomes a row in the sheet and every photo goes to the Drive
-folder. The banner disappears.
-
-> A "public" sheet does not help here: Google allows anonymous *reading* of a
-> public sheet, never *writing*. Writing always goes through a script that runs
-> as the sheet's owner, which is what step 1 sets up.
-
-## 1. Connect the sheet (one command)
-
-```bash
-npm run setup:backend
-```
-
-It installs clasp, signs you in to Google in your browser, creates the Apps
-Script project **inside the survey sheet**, uploads `Code.gs` and the 144
-locations, deploys it as a web app, and writes the URL into `.env` for you.
-
-Two moments need you, and it pauses and says so:
-
-1. **The Google sign-in** — use the SustainEco account that owns the sheet.
-2. **One click on Run** — it opens the script editor; choose `setUp` and click
-   **Run**, then approve the permission prompt (on the "unverified app" screen:
-   *Advanced ▸ Go to GVP Survey Backend ▸ Allow*). Google only asks a person,
-   never a script, which is why this one step cannot be automated.
-
-That run creates the **Entries** tab with the 28 columns in the required order,
-the **Locations** tab seeded with Annex A, the **Progress** tab, the Drive folder
-**GVP Survey Photos**, and the team PIN.
-
-If it stops at "Apps Script API not enabled", switch it on once at
-<https://script.google.com/home/usersettings> and run the command again.
-
-Then restart the app:
-
-```bash
-npm run dev
-```
+The backend is an Apps Script web app inside the survey spreadsheet. It creates
+the `Entries`, `Locations` and `Progress` tabs by itself on first use, so there
+is nothing to run by hand.
 
 <details>
 <summary>Doing it by hand instead</summary>
@@ -99,18 +58,11 @@ In preview mode only, the page checks the PIN against a SHA-256 hash in
 `src/lib/config.js` — the PIN itself is still not in the code, and in connected
 mode it never leaves the server.
 
-### Adding the tabs and headings by hand
-
-If you want the headings in the sheet before any of that, `sheet-setup/` has
-import-ready files (**File ▸ Import ▸ Upload**) and a one-line header row you
-can paste into cell A1. See [sheet-setup/README.md](sheet-setup/README.md),
-which also explains what every column is for.
-
 ## 2. Changing things later
 
 | To do this | Run |
 |---|---|
-| Edit the backend code | `npm run push:backend` then `npm run deploy:backend` |
+| Edit the backend code | paste `apps-script/ALL-IN-ONE.gs` into the editor, then Deploy ▸ Manage deployments ▸ New version |
 | Add, move or remove a survey point | Edit the **Locations** tab in the sheet |
 | Change the survey start date | `VITE_SURVEY_START` in `.env` |
 | Rebuild the Progress tab | Sheet menu **GVP Survey ▸ Rebuild Progress tab** |

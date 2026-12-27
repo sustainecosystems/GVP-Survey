@@ -17,7 +17,7 @@ function Stat({ label, done, total }) {
 }
 
 /** Mirrors the Progress tab of the sheet: every point, Week 1 and Week 2. */
-export default function ProgressTab({ locations, progress, loading, onRefresh, preview, localCount = 0, onDownload }) {
+export default function ProgressTab({ locations, progress, loading, onRefresh }) {
   const [q, setQ] = useState('')
   const [only, setOnly] = useState('all')
 
@@ -55,25 +55,6 @@ export default function ProgressTab({ locations, progress, loading, onRefresh, p
       <StatusPie locations={locations} progress={progress} />
 
       <ProgressCharts locations={locations} progress={progress} />
-
-      {preview && (
-        <section className="card">
-          <div className="sec-head">
-            <div className="num">!</div>
-            <div>
-              <h2>Entries on this phone</h2>
-              <p className="sub">{localCount} saved here while the sheet is not connected</p>
-            </div>
-          </div>
-          <button type="button" className="btn ghost" onClick={onDownload} disabled={!localCount}>
-            <UploadIcon size={18} style={{ transform: 'rotate(180deg)' }} /> Download entries (.csv, opens in Excel)
-          </button>
-          <p className="hint">
-            Same columns as the sheet. Photos are not kept here — the file names are recorded instead.
-            Once the sheet is connected, new entries go straight to it with the photos.
-          </p>
-        </section>
-      )}
 
       <section className="card">
         <div className="sec-head">
