@@ -72,12 +72,15 @@ mode it never leaves the server.
 The repository publishes itself to GitHub Pages: [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
 builds on every push to `main` and deploys the result.
 
-The build settings live in [.env.production](.env.production), so there is
-nothing to add on GitHub except the Pages source itself:
+Every push to `main` builds the site and force-pushes the result to the
+`gh-pages` branch. The build settings live in [.env.production](.env.production),
+so there is nothing to add on GitHub except turning Pages on, once:
 
-**Settings ▸ Pages ▸ Source → GitHub Actions** (once, ever).
+**Settings ▸ Pages ▸ Source → Deploy from a branch → `gh-pages` → `/ (root)` → Save**
 
-After that every push to `main` builds and publishes on its own.
+GitHub no longer switches Pages on by itself when a `gh-pages` branch appears,
+and it refuses the API call that would do it from a workflow, so this one
+setting has to be clicked by a repository admin.
 
 The site appears at `https://<owner>.github.io/GVP-Survey/`. Share that link
 with the field team. Nothing runs on a developer's server: the page is static
