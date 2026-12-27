@@ -117,13 +117,39 @@ which also explains what every column is for.
 
 ## 3. Publish
 
-```bash
-npm run build     # static files in dist/
-```
+The repository publishes itself to GitHub Pages: [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
+builds on every push to `main` and deploys the result.
 
-Upload `dist/` to any static host on the account (Netlify, Vercel, Cloudflare
-Pages, GitHub Pages or Google Sites). Share that link with the field team. Nothing
-runs on a developer's server: the page is static files, the data is the sheet.
+**First time only**
+
+1. Push the code:
+
+   ```bash
+   git push -u origin main
+   ```
+
+2. On GitHub: **Settings ▸ Pages ▸ Source → GitHub Actions**.
+3. On GitHub: **Settings ▸ Secrets and variables ▸ Actions ▸ Variables**, add three:
+
+   | Name | Value |
+   |---|---|
+   | `VITE_API_URL` | the Apps Script web app URL ending in `/exec` |
+   | `VITE_SURVEY_START` | Monday of Week 1, e.g. `2026-12-29` |
+   | `VITE_SHEET_URL` | the sheet's `/edit` URL |
+
+   They are deliberately **not** in the repository, so a public repo does not
+   advertise the endpoint. The build fails with a clear message if
+   `VITE_API_URL` is missing.
+
+4. **Actions ▸ Deploy to GitHub Pages ▸ Run workflow** (later pushes run it
+   automatically).
+
+The site appears at `https://<owner>.github.io/GVP-Survey/`. Share that link
+with the field team. Nothing runs on a developer's server: the page is static
+files, and the data is the organisation's own sheet and Drive folder.
+
+To host somewhere else instead (Netlify, Vercel, Cloudflare Pages), run
+`npm run build` and upload `dist/`, setting the same three variables there.
 
 ---
 
