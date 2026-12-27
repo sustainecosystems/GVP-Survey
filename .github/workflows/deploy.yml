@@ -1,8 +1,9 @@
 # Builds the survey page and publishes it to GitHub Pages.
 #
-# The backend URL is not kept in this repository. Set it once under
-#   Settings ▸ Secrets and variables ▸ Actions ▸ Variables
-# as VITE_API_URL, VITE_SURVEY_START and VITE_SHEET_URL.
+# Build settings (backend URL, survey start date, sheet link) live in the
+# committed .env.production. None of them are secrets: a static site exposes
+# whatever it calls at runtime. The team PIN is not in this repository at all,
+# it lives only in the Apps Script backend.
 
 name: Deploy to GitHub Pages
 
@@ -24,28 +25,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
 
-      - name: Build
-        env:
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
-          VITE_SURVEY_START: ${{ vars.VITE_SURVEY_START }}
-          VITE_SHEET_URL: ${{ vars.VITE_SHEET_URL }}
-        run: |
-          if [ -z "$VITE_API_URL" ]; then
-            echo "::error::VITE_API_URL is not set. Add it under Settings > Secrets and variables > Actions > Variables."
-            exit 1
-          fi
-          npm run build
+      - run: npm run build
 
+      # enablement: true turns Pages on and switches its source to GitHub
+      # Actions, so the repository needs no manual Pages setting.
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
