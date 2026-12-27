@@ -36,11 +36,10 @@ jobs:
 
       - run: npm run build
 
-      # enablement: true turns Pages on and switches its source to GitHub
-      # Actions, so the repository needs no manual Pages setting.
+      # Reads the Pages site config. Requires Settings > Pages > Source to be
+      # "GitHub Actions"; it cannot switch that setting itself (the API call to
+      # do so is refused to the workflow token on this repository).
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
