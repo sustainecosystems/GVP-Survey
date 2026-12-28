@@ -1,4 +1,5 @@
 import logo from '../public/images/logo.png'
+import chintanLogo from '../public/images/Chintan-logo.png'
 import { useState, useRef } from 'react'
 import { verifyPin } from '../lib/api.js'
 import { LockIcon, AlertIcon } from './Icons.jsx'
@@ -39,7 +40,11 @@ export default function PinGate({ onUnlock }) {
       <LoadingOverlay open={busy} title="Checking the PIN…" subtitle="One moment." />
     <div className="gate">
       <form className={`box${shake ? ' shake' : ''}`} onSubmit={handleSubmit}>
-        <img className="mark" src={logo} alt="SustainEco Systems and Services" />
+        <div className="marks">
+          <img className="mark mark-chintan" src={chintanLogo} alt="Chintan" />
+          <span className="mark-sep" aria-hidden="true" />
+          <img className="mark" src={logo} alt="SustainEco Systems and Services" />
+        </div>
         <h1>GVP &amp; waste burning survey</h1>
         <p className="sub">SustainEco Systems and Services</p>
 

@@ -197,7 +197,16 @@ input::placeholder,textarea::placeholder{color:#9bada6}
   background:radial-gradient(1200px 600px at 50% -10%,#1f8a66 0%,#0f4c3a 45%,#07291f 100%)}
 .gate .box{width:100%;max-width:400px;background:#fff;border-radius:22px;padding:30px 24px;box-shadow:var(--shadow-lg);
   animation:rise .5s var(--ease) both}
-.gate .mark{display:block;width:auto;max-width:132px;height:auto;margin:0 auto 16px}
+.gate .marks{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 16px}
+.gate .mark{display:block;width:auto;max-width:132px;height:auto;margin:0}
+.gate .mark-chintan{max-width:124px;max-height:62px;object-fit:contain}
+.gate .marks .mark:not(.mark-chintan){max-width:84px;max-height:84px;object-fit:contain}
+.gate .mark-sep{flex:none;width:1px;align-self:stretch;margin:6px 0;background:var(--line,#e3e8e5)}
+@media (max-width:360px){
+  .gate .marks{gap:10px}
+  .gate .mark-chintan{max-width:102px}
+  .gate .marks .mark:not(.mark-chintan){max-width:70px}
+}
 .gate h1{margin:0;font-size:22px;text-align:center;letter-spacing:-.02em}
 .gate p.sub{margin:7px 0 22px;text-align:center;color:var(--muted);font-size:14px}
 .pin-input{letter-spacing:.6em;text-align:center;font-size:24px!important;font-weight:700;min-height:60px!important}
